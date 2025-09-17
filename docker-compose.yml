@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  playout-ui:
+    build: .
+    ports:
+      - "${HOST_PORT:-3000}:${PORT:-80}"
+    environment:
+      - VITE_COUCHDB_URL=${VITE_COUCHDB_URL}
+      - VITE_COUCHDB_DATABASE=${VITE_COUCHDB_DATABASE:-playout_db}
+      - VITE_COUCHDB_USERNAME=${VITE_COUCHDB_USERNAME}
+      - VITE_COUCHDB_PASSWORD=${VITE_COUCHDB_PASSWORD}
+      - PORT=${PORT:-80}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget --no-verbose --tries=1 --spider http://localhost:$${PORT:-80}/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Optional: Include CouchDB for a complete local setup
+  couchdb:
+    image: couchdb:3.3
+    ports:
+      - "5984:5984"
+    environment:
+      - COUCHDB_USER=${COUCHDB_USER:-admin}
+      - COUCHDB_PASSWORD=${COUCHDB_PASSWORD:-changeme}
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+    restart: unless-stopped
+    profiles:
+      - with-db
+
+volumes:
+  couchdb_data:
