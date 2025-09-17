@@ -3,6 +3,22 @@
   "version": "1.0.0",
   "description": "Web application for managing timed playlists and live schedule display",
   "main": "index.js",
+  "license": "MIT",
+  "author": "Jonas Birmé",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birme/playout-ui.git"
+  },
+  "keywords": [
+    "playlist",
+    "playout",
+    "scheduling",
+    "broadcast",
+    "media",
+    "react",
+    "typescript",
+    "docker"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",

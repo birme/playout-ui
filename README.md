@@ -85,7 +85,33 @@ The application supports multiple persistence options:
 #### Option 1: CouchDB Database (Recommended)
 - **Advantages**: Persistent storage, multi-device sync, backup capabilities
 - **Setup**: Configure environment variables as shown above
+- **CORS Configuration**: Enable CORS in CouchDB for browser access (see below)
 - **Status**: Green dot in header shows "Database Connected"
+
+##### CouchDB CORS Configuration
+
+For the application to connect to CouchDB from the browser, you need to enable CORS:
+
+**Option A: Using Fauxton (CouchDB Admin Interface)**
+1. Access Fauxton at `http://your-couchdb-server:5984/_utils`
+2. Go to Configuration → CORS
+3. Enable CORS and set:
+   - **Origins**: `*` (or specific domains for production)
+   - **Credentials**: `true`
+   - **Methods**: `GET, PUT, POST, HEAD, DELETE`
+   - **Headers**: `accept, authorization, content-type, origin, referer, x-requested-with`
+
+**Option B: Using curl commands**
+```bash
+# Enable CORS
+curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/httpd/enable_cors -d '"true"'
+curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/origins -d '"*"'
+curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/credentials -d '"true"'
+curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/methods -d '"GET, PUT, POST, HEAD, DELETE"'
+curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/headers -d '"accept, authorization, content-type, origin, referer, x-requested-with"'
+```
+
+**Note**: For production deployments, replace `*` in origins with your specific domain(s).
 
 #### Option 2: Local Storage (Fallback)
 - **Advantages**: No configuration needed, works offline
@@ -355,3 +381,9 @@ The application implements a hybrid persistence strategy:
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2025 Jonas Birmé
