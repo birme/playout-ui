@@ -2,6 +2,10 @@
 
 A modern web application for managing timed playlists (schedules) with live time display and real-time playlist position tracking. Supports both traditional deployment and Docker containerization with runtime environment configuration.
 
+![Playout UI Screenshot](playout-ui-screenshot.png)
+
+*Screenshot showing the Playout UI interface with live clock, database connection status, and playlist management features.*
+
 ## Features
 
 ### 🕒 Live Time Display
