@@ -11,6 +11,8 @@ services:
       - VITE_COUCHDB_USERNAME=${VITE_COUCHDB_USERNAME}
       - VITE_COUCHDB_PASSWORD=${VITE_COUCHDB_PASSWORD}
       - PORT=${PORT:-80}
+      - AUTO_CONFIGURE_CORS=${AUTO_CONFIGURE_CORS:-true}
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "sh", "-c", "wget --no-verbose --tries=1 --spider http://localhost:$${PORT:-80}/health"]

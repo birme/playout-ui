@@ -90,7 +90,25 @@ The application supports multiple persistence options:
 
 ##### CouchDB CORS Configuration
 
-For the application to connect to CouchDB from the browser, you need to enable CORS:
+For the application to connect to CouchDB from the browser, CORS must be enabled:
+
+**🚀 Automatic Configuration (Recommended)**
+
+When running in Docker, the container automatically configures CORS if:
+- CouchDB credentials are provided (`VITE_COUCHDB_URL`, `VITE_COUCHDB_USERNAME`, `VITE_COUCHDB_PASSWORD`)
+- `AUTO_CONFIGURE_CORS=true` (default)
+
+The container will configure:
+- Enable CORS on CouchDB
+- Set allowed origins (configurable via `CORS_ORIGINS`)
+- Enable credentials and required headers
+- Retry logic with visual feedback
+
+To disable auto-configuration: `AUTO_CONFIGURE_CORS=false`
+
+**Manual Configuration Options**
+
+If auto-configuration fails or is disabled:
 
 **Option A: Using Fauxton (CouchDB Admin Interface)**
 1. Access Fauxton at `http://your-couchdb-server:5984/_utils`
@@ -111,7 +129,7 @@ curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/met
 curl -X PUT http://admin:password@your-server:5984/_node/_local/_config/cors/headers -d '"accept, authorization, content-type, origin, referer, x-requested-with"'
 ```
 
-**Note**: For production deployments, replace `*` in origins with your specific domain(s).
+**Security Note**: For production deployments, set `CORS_ORIGINS` to specific domain(s) instead of `*`.
 
 #### Option 2: Local Storage (Fallback)
 - **Advantages**: No configuration needed, works offline
@@ -159,6 +177,8 @@ Configure the application using environment variables:
 | `VITE_COUCHDB_PASSWORD` | Database password | - |
 | `PORT` | Internal nginx listen port | `80` |
 | `HOST_PORT` | External host port mapping | `3000` |
+| `AUTO_CONFIGURE_CORS` | Auto-configure CouchDB CORS | `true` |
+| `CORS_ORIGINS` | CORS allowed origins | `*` |
 
 ### Docker Compose Examples
 
